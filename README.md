@@ -80,9 +80,11 @@ This is not `./gradlew runClient`. The development client runs from this project
 1. Build the jar.
 2. Download the NeoForge `26.4.1.3-beta` installer for Minecraft `26.4.1` from the NeoForge project site: <https://projects.neoforged.net/neoforged/neoforge>
 3. Close the Minecraft launcher and run that installer. If it does not open on its own, run `java -jar` on the installer file. `java -version` should report version 25. The JDK that Gradle downloads for `./gradlew` is only for those tasks. It is not automatically the `java` on your PATH.
-4. In the installer, leave **Install client** selected and click **Proceed**. Open the launcher and launch the NeoForge profile, not the vanilla Minecraft profile.
-5. Start that profile once so NeoForge creates a `mods` folder in that profile's game directory. Put `build/libs/gasmod-0.1.0.jar` in that folder. Do not put it in a vanilla game directory, and do not put it in this project's `run/` folder.
-6. Start the NeoForge profile again.
+4. In the installer, leave **Install client** selected and click **Proceed**. That adds NeoForge `26.4.1.3-beta` to the launcher. The profile it creates uses the standard `.minecraft` folder as its game directory.
+5. In the launcher, open the **Installations** tab and click **New Installation**. Name it. Select NeoForge `26.4.1.3-beta`. Set the game directory to a folder outside `.minecraft` (`%APPDATA%\.minecraft` on Windows, `~/Library/Application Support/minecraft` on macOS, `~/.minecraft` on Linux). Press **Install**.
+6. Launch that installation once. NeoForge creates a `mods` folder in the game directory you chose.
+7. Copy `build/libs/gasmod-0.1.0.jar` into that `mods` folder.
+8. Launch that installation again.
 
 The launcher uses your normal Minecraft sign-in. That is separate from the development player used by `runClient`.
 
@@ -105,10 +107,11 @@ This means a dedicated server and a client connected to it. Use two separate ins
    ```
 
    Use the path of the installer you downloaded. The installer creates `run.sh` and `run.bat` in that folder. Those start this installed server. They are not `./gradlew runServer`.
-4. Put the same `gasmod-0.1.0.jar` in each install's `mods` folder. If the server folder has no `mods` folder yet, create one next to `eula.txt`.
-5. Start the installed server with `./run.sh` on Linux and macOS, or `run.bat` on Windows. The first launch writes `eula.txt` in that server folder and exits. That file is not `run/eula.txt`. Read [Mojang's EULA](https://www.minecraft.net/en-us/eula) and, only if you agree, set `eula=true`. Start the server again.
-6. Launch the NeoForge client profile, not vanilla Minecraft. On the main menu, open Multiplayer, then Direct Connection. If the server is on the same computer, the address is `localhost`. The default port is 25565, so leave the port off. If the server is on another computer, use that computer's address.
-7. Minecraft, NeoForge, and the mod jar must match on both sides. A vanilla client has no loader and cannot join this server.
+4. Start the installed server with `./run.sh` on Linux and macOS, or `run.bat` on Windows. The first launch writes `eula.txt` and a `mods` folder beside `run.sh` / `run.bat`, then exits. That `eula.txt` is not `run/eula.txt`.
+5. Put the same `gasmod-0.1.0.jar` in that `mods` folder, beside `run.sh` / `run.bat` and `eula.txt`. The client copy is the one in the custom installation's `mods` folder from the previous section.
+6. Read [Mojang's EULA](https://www.minecraft.net/en-us/eula). Only if you agree, change `eula=false` to `eula=true` in that `eula.txt`. Start the server again with `./run.sh` or `run.bat`.
+7. Launch the custom installation from the previous section, not vanilla Minecraft. On the main menu, open Multiplayer, then Direct Connection. If the server is on the same computer, the address is `localhost`. The default port is 25565, so leave the port off. If the server is on another computer, use that computer's address.
+8. Minecraft, NeoForge, and the mod jar must match on both sides. A vanilla client has no loader and cannot join this server.
 
 Do not use `./gradlew runClient` as that client. It does not sign in to a Microsoft account, and a normal dedicated server expects that sign-in. Do not run it at the same time as `./gradlew runServer`.
 
