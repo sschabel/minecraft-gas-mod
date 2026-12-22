@@ -1,0 +1,8 @@
+{
+  "fart": {
+    "sounds": [ "gasmod:fart/1" ]
+  },
+  "grunt": {
+    "sounds": [ "gasmod:grunt/1" ]
+  }
+}
