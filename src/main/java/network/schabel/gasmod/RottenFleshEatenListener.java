@@ -1,6 +1,8 @@
 package network.schabel.gasmod;
 
 import lombok.extern.slf4j.Slf4j;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
@@ -44,6 +46,7 @@ public class RottenFleshEatenListener {
                 1.0F
             );
             player.syncVelocity = true; // tell the server to update the player's motion
+            spawnGreenCloud((ServerLevel) player.level(), player);
             player.level().playSound(
                 null,
                 player.getX(), player.getY(), player.getZ(),
@@ -56,5 +59,16 @@ public class RottenFleshEatenListener {
             log.debug("Client side...");
         }
 
+    }
+
+    private static void spawnGreenCloud(ServerLevel level, Player player) {
+        DustParticleOptions green = new DustParticleOptions(0x4CFF4C, 1.6F);
+        double x = player.getX();
+        double y = player.getY();
+        double z = player.getZ();
+        // wrapped around the body at the moment they leave the ground
+        level.sendParticles(green, x, y + 0.9, z, 40, 0.55, 0.45, 0.55, 0.02);
+        // left behind under their feet
+        level.sendParticles(green, x, y + 0.1, z, 30, 0.7, 0.12, 0.7, 0.01);
     }
 }
