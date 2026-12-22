@@ -1,8 +1,27 @@
 {
   "fart": {
-    "sounds": [ "gasmod:fart/1" ]
+    "sounds": [
+      "gasmod:fart/1",
+      "gasmod:fart/2",
+      "gasmod:fart/3",
+      "gasmod:fart/4",
+      "gasmod:fart/5",
+      "gasmod:fart/6",
+      "gasmod:fart/7",
+      "gasmod:fart/8",
+      "gasmod:fart/9",
+      "gasmod:fart/10"
+    ]
   },
   "grunt": {
-    "sounds": [ "gasmod:grunt/1" ]
+    "sounds": [
+      "gasmod:grunt/1",
+      "gasmod:grunt/2",
+      "gasmod:grunt/3",
+      "gasmod:grunt/4",
+      "gasmod:grunt/5",
+      "gasmod:grunt/6",
+      "gasmod:grunt/7"
+    ]
   }
 }

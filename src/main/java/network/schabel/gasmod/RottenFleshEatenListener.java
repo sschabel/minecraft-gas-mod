@@ -62,7 +62,7 @@ public class RottenFleshEatenListener {
     }
 
     private static void spawnGreenCloud(ServerLevel level, Player player) {
-        DustParticleOptions green = new DustParticleOptions(0x4CFF4C, 1.6F);
+        DustParticleOptions green = new DustParticleOptions(0x4CFF4C, 3.2F);
         double x = player.getX();
         double y = player.getY();
         double z = player.getZ();
