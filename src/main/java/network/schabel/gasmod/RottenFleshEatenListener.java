@@ -34,27 +34,40 @@ public class RottenFleshEatenListener {
 
         if(!player.level().isClientSide()) {
             log.debug("Not client side...");
-            // we know the item is rotten flesh and the entity is a player
-            Vec3 motion = player.getDeltaMovement();
-            player.setDeltaMovement(motion.x, 0.84D, motion.z);
-            player.level().playSound(
-                null,
-                player.getX(), player.getY(), player.getZ(),
-                GasSounds.FART.get(),
-                net.minecraft.sounds.SoundSource.PLAYERS,
-                1.0F,
-                1.0F
-            );
-            player.syncVelocity = true; // tell the server to update the player's motion
-            spawnGreenCloud((ServerLevel) player.level(), player);
-            player.level().playSound(
-                null,
-                player.getX(), player.getY(), player.getZ(),
-                GasSounds.GRUNT.get(),
-                net.minecraft.sounds.SoundSource.PLAYERS,
-                1.0F,
-                1.0F
-            );
+
+            TickScheduler.schedule(40, () -> {
+                // Ensure the player is still alive and in a valid level before playing the sound
+                if (player.isAlive() && !player.level().isClientSide()) {
+                    // we know the item is rotten flesh and the entity is a player
+                    Vec3 motion = player.getDeltaMovement();
+                    player.setDeltaMovement(motion.x, 0.84D, motion.z);
+                    player.level().playSound(
+                        null,
+                        player.getX(), player.getY(), player.getZ(),
+                        GasSounds.FART.get(),
+                        net.minecraft.sounds.SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                    );
+                    player.syncVelocity = true; // tell the server to update the player's motion
+                    spawnGreenCloud((ServerLevel) player.level(), player);
+                }
+            }); 
+
+            TickScheduler.schedule(80, () -> {
+                // Ensure the player is still alive and in a valid level before playing the sound
+                if (player.isAlive() && !player.level().isClientSide()) {
+                    player.level().playSound(
+                        null,
+                        player.getX(), player.getY(), player.getZ(),
+                        GasSounds.GRUNT.get(),
+                        net.minecraft.sounds.SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                    );
+                }
+            });
+
         } else {
             log.debug("Client side...");
         }
